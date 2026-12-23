@@ -108,3 +108,24 @@ html{overflow-anchor:none}.header nav{min-width:0}@media(max-width:640px){.heade
 
 /* Give each part of the hero name a little breathing room. */
 .hero-name h1 span { margin-inline: .08em; }
+
+/* Phone navigation: full-height reveal panel with the resume kept in the top bar. */
+.menu-toggle{display:none}
+@media(max-width:640px){
+  .header{height:68px;padding-inline:20px;justify-content:space-between}
+  .menu-toggle{position:relative;z-index:32;display:flex;width:42px;height:42px;flex:none;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:9px;border:0;background:transparent;color:var(--mint);cursor:pointer}
+  .menu-toggle span{display:block;width:22px;height:2px;background:currentColor;transition:transform .25s ease,opacity .2s ease}
+  .menu-open .menu-toggle span:first-child{transform:translateY(8px) rotate(45deg)}
+  .menu-open .menu-toggle span:nth-child(2){opacity:0}
+  .menu-open .menu-toggle span:last-child{transform:translateY(-8px) rotate(-45deg)}
+  .header .brand{display:none}
+  .header .resume{position:relative;z-index:32;margin-left:auto;font-size:14px}
+  .header nav{position:fixed;z-index:30;inset:68px 0 0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;overflow:hidden;padding:22px 26px 40px;background:var(--bg);font-size:clamp(25px,8vw,40px);opacity:0;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .42s cubic-bezier(.2,.7,.2,1),opacity .25s ease,visibility .42s}
+  .header nav.is-open{opacity:1;visibility:visible;clip-path:inset(0 0 0 0)}
+  .header nav a{flex:none;padding:13px 0;border-bottom:1px solid var(--line);color:var(--text);font-family:'Roboto Condensed',Manrope,Arial,sans-serif;font-weight:600}
+  .header nav a:first-child{border-top:1px solid var(--line)}
+  body.mobile-menu-open{overflow:hidden}
+  .academia-scores dl>div{align-items:flex-start;flex-wrap:wrap;gap:2px 10px}
+  .academia-scores dt{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .academia-scores dd{white-space:normal;overflow-wrap:anywhere}
+}
