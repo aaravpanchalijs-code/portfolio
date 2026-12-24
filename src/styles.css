@@ -129,3 +129,8 @@ html{overflow-anchor:none}.header nav{min-width:0}@media(max-width:640px){.heade
   .academia-scores dt{min-width:0;max-width:100%;overflow-wrap:anywhere}
   .academia-scores dd{white-space:normal;overflow-wrap:anywhere}
 }
+
+/* Subtle, cursor-reactive mint particles behind the page content. */
+.particle-field{position:fixed;inset:0;z-index:1;display:block;pointer-events:none;opacity:.88}
+#root>main,#root>.footer{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.particle-field{opacity:.58}}
